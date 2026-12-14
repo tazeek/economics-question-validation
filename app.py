@@ -1,5 +1,6 @@
 from streamlit_scroll_to_top import scroll_to_here
 
+from question_related import *
 from utils import *
 
 import streamlit as st
@@ -28,7 +29,7 @@ def render_app(questions):
     question = questions[index]
     question_id = str(question["question_id"])
 
-    predicted_output = render_question(question)
+    render_question(question, index)
 
     #with st.form(f"annotation_form_{question_id}"):
 
@@ -38,7 +39,7 @@ def render_app(questions):
         # Save once all done
     #    save_clicked = st.form_submit_button("Save results", type="primary", use_container_width=True)
 
-    ...
+    return None
 
 def login_screen():
 
@@ -98,7 +99,7 @@ def main():
     st.session_state.current_index = 0
     
     # Create the app layout
-    #render_app(questions)
+    render_app(questions)
 
 if __name__ == "__main__":
     main()

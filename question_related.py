@@ -1,12 +1,20 @@
 import streamlit as st
 
-def render_navigation(questions):
+def render_navigation(questions, current_index):
 
     st.subheader("Select a question")
 
-    options = []
+    options = [
+        f"{question['question_id']}"
+        for question in questions
+    ]
 
-    selected_pos = st.selectbox()
+    selected_pos = st.selectbox(
+        "✅ complete · 🟡 incomplete",
+        options=range(len(questions)),
+        format_func=lambda pos: options[pos],
+        index=current_index,
+    )
 
     return selected_pos
 
