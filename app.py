@@ -21,6 +21,25 @@ def init_state():
         if key not in st.session_state:
             st.session_state[key] = value
 
+def render_app(questions):
+
+    # Get the current index of the previous session
+    index = st.session_state.current_index
+    question = questions[index]
+    question_id = str(question["question_id"])
+
+    predicted_output = render_question(question)
+
+    #with st.form(f"annotation_form_{question_id}"):
+
+        # Create the render
+    #    question_stage = render_question(question)
+
+        # Save once all done
+    #    save_clicked = st.form_submit_button("Save results", type="primary", use_container_width=True)
+
+    ...
+
 def login_screen():
 
     st.title("Economics Essays Question Validation")
@@ -56,11 +75,11 @@ def login_screen():
             st.rerun()
         else:
             st.error("The annotator ID or password is incorrect")
-    ...
 
 def main():
 
     init_state()
+    print(st.secrets)
 
     if "scroll_to_top" not in st.session_state:
         st.session_state.scroll_to_top = False
@@ -70,7 +89,16 @@ def main():
         login_screen()
         return
 
-    ...
+    # Load the questions data
+    user_id = st.session_state.active_annotator
+    questions = load_question_list()
+    print(questions)
+
+    # Get the next selected index (For progress update)
+    st.session_state.current_index = 0
+    
+    # Create the app layout
+    #render_app(questions)
 
 if __name__ == "__main__":
     main()
