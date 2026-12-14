@@ -1,5 +1,7 @@
 from streamlit_scroll_to_top import scroll_to_here
 
+from utils import *
+
 import streamlit as st
 
 st.set_page_config(
@@ -44,7 +46,7 @@ def login_screen():
             progress = None
 
             try:
-                progress = load_progress(user_id.strip())
+                progress = ... #load_progress(user_id.strip())
             except Exception as exc:
                 st.error(f"Could not connect to the database: {exc}")
                 return
