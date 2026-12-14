@@ -29,7 +29,13 @@ def render_app(questions):
     question = questions[index]
     question_id = str(question["question_id"])
 
-    render_question(question, index)
+    # For the sidebar
+    with st.sidebar:
+
+        render_navigation(questions, index)
+
+    # Question information
+    render_question(question)
 
     #with st.form(f"annotation_form_{question_id}"):
 

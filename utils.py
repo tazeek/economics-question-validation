@@ -30,7 +30,7 @@ def load_question_list():
 
     # Convert to Dataframe and add the ID
     df = pd.DataFrame(all_comments)
-    df["question_id"] = [f"ANN_{i}" for i in range(1, len(df) + 1)]
+    df["question_id"] = [f"QUES_{i}" for i in range(1, len(df) + 1)]
 
     return df.to_dict(orient="records")
 
