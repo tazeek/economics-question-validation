@@ -13,7 +13,7 @@ def is_comment_complete(annotation: dict) -> bool:
 
     # Check for Stage A
     stage_a = annotation.get("question_results", {})
-    required_a = ["emotion_verdict", "stance_verdict", "relation_verdict"]
+    required_a = ["undergrad_level_verdict", "terminology_acc_verdict", "bloom_clarity_verdict", "dimension_alignment_verdict", "learning_alignment_verdict"]
 
     if any(not stage_a.get(key) for key in required_a):
         return False

@@ -30,11 +30,13 @@ def _index(options: list, value):
     except ValueError:
         return None
 
-def render_navigation(questions, current_index):
+def render_navigation(questions, annotations, current_index):
 
     st.subheader("Select a question")
 
+    # Show completion status for every comment.
     options = [
+        f"{'✅' if annotations.get(question['question_id'], {}).get('completed') else '🟡'}  "
         f"{question['question_id']}"
         for question in questions
     ]

@@ -161,7 +161,7 @@ def render_app(questions):
     # For the sidebar
     with st.sidebar:
 
-        possible_new_index = render_navigation(questions, index)
+        possible_new_index = render_navigation(questions, annotations, index)
 
         # Re-run if it is different
         # We also need to ensure that this new index is not overwritten
