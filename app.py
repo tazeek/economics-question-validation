@@ -171,6 +171,27 @@ def render_app(questions):
             st.rerun()
 
         # Add information: Bloom and Knowledge
+        st.markdown("""
+        ### Bloom's Taxonomy
+
+        Bloom's Taxonomy describes the level of thinking or cognitive skill required to answer a question.
+
+        - **Knowledge:** Recall or recognise previously learned facts, concepts, or information.
+        - **Comprehension:** Explain, interpret, or summarise information to demonstrate understanding.
+        - **Application:** Use learned knowledge, concepts, or methods to solve a problem or address a situation.
+        - **Analysis:** Break information into parts and examine relationships, patterns, or underlying causes.
+        - **Synthesis:** Combine ideas or information to develop something new, such as a solution, argument, or proposal.
+        - **Evaluation:** Make judgements or assess information based on criteria, evidence, or standards.
+
+        ### Knowledge Dimension
+
+        The Knowledge Dimension describes the type of knowledge that a question expects students to demonstrate.
+
+        - **Factual:** Basic information, terminology, details, or specific facts that students need to know.
+        - **Conceptual:** Understanding of principles, theories, categories, and relationships between ideas.
+        - **Procedural:** Knowledge of methods, techniques, processes, or steps required to perform a task.
+        - **Metacognitive:** Awareness and understanding of one's own thinking, learning strategies, and approaches to solving problems.
+        """)
 
         # For signing out
         if st.button("Sign out", use_container_width=True):

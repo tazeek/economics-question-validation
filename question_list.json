@@ -2,168 +2,168 @@
 [
   {
     "bloom": "Knowledge",
-    "knowledge_dimension": "Factual Knowledge",
+    "knowledge_dimension": "Factual",
     "prompt": "Define Gross Domestic Product (GDP), inflation, and unemployment.",
     "key_aspect": "Recall facts",
     "evaluate": "Retrieving specific facts, terms, or details from memory exactly as learned."
   },
   {
     "bloom": "Knowledge",
-    "knowledge_dimension": "Conceptual Knowledge",
+    "knowledge_dimension": "Conceptual",
     "prompt": "State the law of diminishing marginal returns.",
     "key_aspect": "Recall concepts",
     "evaluate": "Recalling a theory, principle, or classification scheme from memory."
   },
   {
     "bloom": "Knowledge",
-    "knowledge_dimension": "Procedural Knowledge",
+    "knowledge_dimension": "Procedural",
     "prompt": "List the steps involved in calculating the inflation rate using the Consumer Price Index.",
     "key_aspect": "Recall a procedure",
     "evaluate": "Recalling the steps of a method, technique, or algorithm."
   },
   {
     "bloom": "Knowledge",
-    "knowledge_dimension": "Metacognitive Knowledge",
+    "knowledge_dimension": "Metacognitive",
     "prompt": "Name two strategies you can use to check whether the direction of change in your comparative statics answer is reasonable.",
     "key_aspect": "Recall learning strategies",
     "evaluate": "Recalling your own strategies, strengths, or past approaches to a task."
   },
   {
     "bloom": "Comprehension",
-    "knowledge_dimension": "Factual Knowledge",
+    "knowledge_dimension": "Factual",
     "prompt": "Using your own words, explain what is meant by demand-pull inflation and cost-push inflation.",
     "key_aspect": "Explain facts",
     "evaluate": "Determining the meaning of factual information, explaining or restating facts in your own words."
   },
   {
     "bloom": "Comprehension",
-    "knowledge_dimension": "Conceptual Knowledge",
+    "knowledge_dimension": "Conceptual",
     "prompt": "Explain why a monopolist’s profit-maximising output differs from a perfectly competitive firm’s.",
     "key_aspect": "Explain relationships",
     "evaluate": "Explaining how or why a concept, theory, or model works, in your own terms."
   },
   {
     "bloom": "Comprehension",
-    "knowledge_dimension": "Procedural Knowledge",
+    "knowledge_dimension": "Procedural",
     "prompt": "Explain how to construct a supply and demand curve from a given data.",
     "key_aspect": "Explain a procedure",
     "evaluate": "Explaining how a procedure works or why each step is necessary."
   },
   {
     "bloom": "Comprehension",
-    "knowledge_dimension": "Metacognitive Knowledge",
+    "knowledge_dimension": "Metacognitive",
     "prompt": "Reflect a news article about the rising food prices. Explain how you determined whether the event was related to supply-side factors, or demand-side factors.",
     "key_aspect": "Explain thinking strategies",
     "evaluate": "Explaining how you recognize when a particular thinking strategy applies or fails."
   },
   {
     "bloom": "Application",
-    "knowledge_dimension": "Factual Knowledge",
+    "knowledge_dimension": "Factual",
     "prompt": "Last year, country A's real GDP was $1,800 billion. If real GDP grows by 3% this year, calculate this year's real GDP.",
     "key_aspect": "Use facts",
     "evaluate": "Using known facts or specific data to carry out a task or solve a straightforward problem."
   },
   {
     "bloom": "Application",
-    "knowledge_dimension": "Conceptual Knowledge",
+    "knowledge_dimension": "Conceptual",
     "prompt": "Use the concept of opportunity cost to decide between two given investment options.",
     "key_aspect": "Use a concept",
     "evaluate": "Using a theory, principle, or model to work through a new situation or calculation."
   },
   {
     "bloom": "Application",
-    "knowledge_dimension": "Procedural Knowledge",
+    "knowledge_dimension": "Procedural",
     "prompt": "Calculate price elasticity of demand given a price change from $10 to $14 and quantity falling from 100 to 60 units.",
     "key_aspect": "Perform a procedure",
     "evaluate": "Carrying out a known procedure or method to complete a task."
   },
   {
     "bloom": "Application",
-    "knowledge_dimension": "Metacognitive Knowledge",
+    "knowledge_dimension": "Metacognitive",
     "prompt": "A government wants to respond to a rise in unemployment and must choose between fiscal policy and monetary policy. Apply a strategy for checking your own reasoning to this decision. Identify two specific checks you would use before reaching your choice, and show how each check would be carried out in this situation.",
     "key_aspect": "Use a learning strategy",
     "evaluate": "Using a chosen learning or problem-solving strategy deliberately during a task."
   },
   {
     "bloom": "Analysis",
-    "knowledge_dimension": "Factual Knowledge",
+    "knowledge_dimension": "Factual",
     "prompt": "Breakdown Malaysia’s GDP into its components (C,I,G,NX) and identify which contributes the most.",
     "key_aspect": "Examine factual details",
     "evaluate": "Breaking a set of facts into their parts to see how individual data points relate to each other."
   },
   {
     "bloom": "Analysis",
-    "knowledge_dimension": "Conceptual Knowledge",
+    "knowledge_dimension": "Conceptual",
     "prompt": "Compare the assumptions of perfect competition versus monopolistic competition.",
     "key_aspect": "Examine conceptual relationships",
     "evaluate": "Comparing or breaking down competing theories/models to see how their parts and assumptions differ."
   },
   {
     "bloom": "Analysis",
-    "knowledge_dimension": "Procedural Knowledge",
+    "knowledge_dimension": "Procedural",
     "prompt": "Bad weather reduces the rice harvest. At the same time, news of the shortage leads consumers to buy extra rice to stock up. Break down how each step of the comparative statics analysis must be handled in this case, and analyse which step determines why the effect on price can be stated with certainty but the effect on quantity cannot.",
     "key_aspect": "Examine or diagnose a procedure",
     "evaluate": "Examining a procedure to identify deviations, errors, or how its steps relate to the whole."
   },
   {
     "bloom": "Analysis",
-    "knowledge_dimension": "Metacognitive Knowledge",
+    "knowledge_dimension": "Metacognitive",
     "prompt": "Two policymakers choose between fiscal and monetary policy. Policymaker A lists advantages and disadvantages of both tools before deciding. Policymaker B decides first and then lists reasons. Analyse how the order of reasoning affects the reliability of each conclusion.",
     "key_aspect": "Examine one’s reasoning",
     "evaluate": "Examining your own assumptions or reasoning process to see what shaped your conclusions."
   },
   {
     "bloom": "Synthesis",
-    "knowledge_dimension": "Factual Knowledge",
+    "knowledge_dimension": "Factual",
     "prompt": "Assess whether a reported unemployment rate accurately reflects labour market health, given the labour force participation rate.",
     "key_aspect": "Judge factual accuracy",
     "evaluate": "Judging the accuracy, reliability, or relevance of specific facts or data against a standard."
   },
   {
     "bloom": "Synthesis",
-    "knowledge_dimension": "Conceptual Knowledge",
+    "knowledge_dimension": "Conceptual",
     "prompt": "Using the concepts of price ceilings, elasticity and long-run supply, formulate a hypothesis about how the long-run effect of a rent ceiling on housing affordability would differ between City A, where housing supply is elastic, and City B, where housing supply is inelastic. Outline the reasoning that supports your hypothesis.",
     "key_aspect": "Judge a theory or explanation",
     "evaluate": "Critiquing a theory or conceptual framework, judging its assumptions, scope, or weaknesses."
   },
   {
     "bloom": "Synthesis",
-    "knowledge_dimension": "Procedural Knowledge",
+    "knowledge_dimension": "Procedural",
     "prompt": "Assess whether OLS or instrumental variables is the more appropriate method for estimating a given demand function.",
     "key_aspect": "Judge procedural suitability",
     "evaluate": "Judging whether a chosen method or technique is appropriate or correctly applied."
   },
   {
     "bloom": "Synthesis",
-    "knowledge_dimension": "Metacognitive Knowledge",
+    "knowledge_dimension": "Metacognitive",
     "prompt": "Design a short checklist of three self-check questions you could ask yourself when deciding whether a government policy (such as a price ceiling or a tax) improves a market outcome. For each question, state what it helps you avoid or catch in your own thinking.",
     "key_aspect": "Judge strategy effectiveness",
     "evaluate": "Judging the soundness or confidence-worthiness of your own reasoning or conclusions."
   },
   {
     "bloom": "Evaluation",
-    "knowledge_dimension": "Factual Knowledge",
+    "knowledge_dimension": "Factual",
     "prompt": "A news headline shows ':'' \"Price fell this year as inflation dropped from 7.3% to 2.5%.\" The CPI was 110 at the end of year 1, 118 at the end of year 2, and 121 at the end of year 3. Judge whether the headline accurately describes what happened to prices, and justify your answer.",
     "key_aspect": "Construct an output using facts",
     "evaluate": "Assembling facts and details into a new, original product (e.g. a summary, report or dataset)."
   },
   {
     "bloom": "Evaluation",
-    "knowledge_dimension": "Conceptual Knowledge",
+    "knowledge_dimension": "Conceptual",
     "prompt": "Evaluate whether a rent ceiling is an effective policy for improving housing affordability in the long-run.",
     "key_aspect": "Develop a conceptual product",
     "evaluate": "Generating a new theory, model, or conceptual framework, or meaningfully extending an existing one."
   },
   {
     "bloom": "Evaluation",
-    "knowledge_dimension": "Procedural Knowledge",
+    "knowledge_dimension": "Procedural",
     "prompt": "Design an empirical study to test whether the price of care rental affects the demand for car rental.",
     "key_aspect": "Designing a new procedure, method, or research/work process from scratch.",
     "evaluate": "Design a procedure"
   },
   {
     "bloom": "Evaluation",
-    "knowledge_dimension": "Metacognitive Knowledge",
+    "knowledge_dimension": "Metacognitive",
     "prompt": "Evaluate the decision making process during the budgeting exercise. What assumptions did you make?",
     "key_aspect": "Develop an improvement strategy",
     "evaluate": "Designing a personal learning plan or new strategy for tackling future problems."
