@@ -17,6 +17,20 @@ if "scroll_to_top" in st.session_state:
     scroll_to_here(0, key="top_anchor")  # 0 ms delay
     st.session_state.scroll_to_top = False  # Reset state
 
+def persist_current(show_success: bool = False):
+
+    # For saving progress
+    user_id = st.session_state.active_annotator
+    progress = st.session_state.progress
+
+    if not user_id or not progress or progress.get("status") == "completed":
+        return
+    
+    save_progress(user_id, progress)
+
+    if show_success:
+        st.success("Progress saved to the database.")
+
 def submit_all(comments: list[dict]):
     user_id = st.session_state.active_annotator
     progress = st.session_state.progress
@@ -158,6 +172,19 @@ def render_app(questions):
             st.session_state.can_ignore = True
             st.rerun()
 
+        # For signing out
+        if st.button("Sign out", use_container_width=True):
+            try:
+                persist_current()
+            except Exception as exc:
+                st.error(f"Could not save progress before signing out: {exc}")
+                return
+            
+            st.session_state.active_annotator = None
+            st.session_state.progress = None
+            st.session_state.current_index = 0
+            st.rerun()
+
     # Question information
     render_question(question)
 
@@ -191,8 +218,6 @@ def login_screen():
         Insert introductory information
     """)
 
-    comments = None
-
     with st.form("login_form"):
         st.write("Sign-in with the annotator ID and password provided")
 
@@ -217,6 +242,8 @@ def login_screen():
             st.rerun()
         else:
             st.error("The annotator ID or password is incorrect")
+
+    return None
 
 def main():
 
