@@ -64,7 +64,7 @@ def render_question(question):
 
     return None
 
-def render_options(question):
+def render_options(question, saved):
 
     st.markdown("## Validation")
     question_id = question['question_id']
@@ -72,30 +72,35 @@ def render_options(question):
     undergrad_level_ok = st.radio(
         f"Does the question fit the level of undergraduate economics students?",
         OPTIONS, key=f"undergrad_level_{question_id}",
+        index=_index(OPTIONS, saved.get("undergrad_level_verdict")),
         horizontal=True
     )
 
     terminology_acc_ok = st.radio(
         f"Are the terminologies used in the question accurate?",
         OPTIONS, key=f"terminology_acc_{question_id}",
+        index=_index(OPTIONS, saved.get("terminology_acc_verdict")),
         horizontal=True
     )
 
     bloom_clarity_ok = st.radio(
         f"Is the question clear and understandable enough, in accordance with the given Bloom's taxonomy?",
         OPTIONS, key=f"bloom_clarity_{question_id}",
+        index=_index(OPTIONS, saved.get("bloom_clarity_verdict")),
         horizontal=True
     )
 
     dimension_alignment_ok = st.radio(
         f"Does the question accurately reflect the dimension specified?",
         OPTIONS, key=f"dimension_alignment_{question_id}",
+        index=_index(OPTIONS, saved.get("dimension_alignment_verdict")),
         horizontal=True
     )
 
     learning_alignment_ok = st.radio(
         f"Does the question fit the learning outcome and target?",
         OPTIONS, key=f"learning_alignment_{question_id}",
+        index=_index(OPTIONS, saved.get("learning_alignment_verdict")),
         horizontal=True
     )
 
@@ -116,3 +121,10 @@ def render_options(question):
         "answering_reasons": comment,
         "suggestions_reasons": revision
     }
+
+def _index(options: list, value):
+
+    try:
+        return options.index(value)
+    except ValueError:
+        return None

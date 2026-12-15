@@ -199,7 +199,7 @@ def render_app(questions):
     with st.form(f"annotation_form_{question_id}"):
 
         # Create the render
-        question_stage = render_options(question)
+        question_stage = render_options(question, current_labels.get('question_results', {}))
 
         # Save once all done
         save_clicked = st.form_submit_button("Save results", type="primary", use_container_width=True)
