@@ -23,11 +23,11 @@ def init_state():
         if key not in st.session_state:
             st.session_state[key] = value
 
-def find_next_incomplete(comments, annotations, current_index):
+def find_next_incomplete(questions, annotations, current_index):
 
-    for idx, comment in enumerate(comments):
-        comment_id = comment["comment_id"]
-        state = annotations.get(comment_id, {})
+    for idx, question in enumerate(questions):
+        question_id = question["question_id"]
+        state = annotations.get(question_id, {})
 
         if not state.get("completed", False):
             return idx
@@ -74,7 +74,7 @@ def render_app(questions):
             # Save to the database
 
             # Find the next incomplete one
-            ...
+            pass
 
     return None
 
@@ -103,7 +103,7 @@ def login_screen():
             progress = None
 
             try:
-                progress = ... #load_progress(user_id.strip())
+                progress = load_progress(user_id.strip())
             except Exception as exc:
                 st.error(f"Could not connect to the database: {exc}")
                 return
@@ -132,7 +132,7 @@ def main():
 
     # Get the next selected index (For progress update)
     if ('can_ignore' in st.session_state) and st.session_state.can_ignore:
-        ...
+        pass
     else:
         st.session_state.current_index = find_next_incomplete(questions,st.session_state.progress['annotations'],0)
     
