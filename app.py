@@ -1,5 +1,6 @@
 from streamlit_scroll_to_top import scroll_to_here
 
+from database import *
 from question_related import *
 from utils import *
 
@@ -22,6 +23,18 @@ def init_state():
         if key not in st.session_state:
             st.session_state[key] = value
 
+def find_next_incomplete(comments, annotations, current_index):
+
+    for idx, comment in enumerate(comments):
+        comment_id = comment["comment_id"]
+        state = annotations.get(comment_id, {})
+
+        if not state.get("completed", False):
+            return idx
+
+    # All comments are completed so we stay on the current page
+    return current_index
+
 def render_app(questions):
 
     # Get the current index of the previous session
@@ -32,18 +45,36 @@ def render_app(questions):
     # For the sidebar
     with st.sidebar:
 
-        render_navigation(questions, index)
+        possible_new_index = render_navigation(questions, index)
+
+        # Re-run if it is different
+        # We also need to ensure that this new index is not overwritten
+        if possible_new_index != index:
+            st.session_state.current_index = possible_new_index
+            st.session_state.can_ignore = True
+            st.rerun()
 
     # Question information
     render_question(question)
 
-    #with st.form(f"annotation_form_{question_id}"):
+    with st.form(f"annotation_form_{question_id}"):
 
         # Create the render
-    #    question_stage = render_question(question)
+        question_stage = render_options(question)
 
         # Save once all done
-    #    save_clicked = st.form_submit_button("Save results", type="primary", use_container_width=True)
+        save_clicked = st.form_submit_button("Save results", type="primary", use_container_width=True)
+
+        if save_clicked:
+
+            # Prepare database storage
+
+            # Check for completion
+
+            # Save to the database
+
+            # Find the next incomplete one
+            ...
 
     return None
 
@@ -86,7 +117,6 @@ def login_screen():
 def main():
 
     init_state()
-    print(st.secrets)
 
     if "scroll_to_top" not in st.session_state:
         st.session_state.scroll_to_top = False
@@ -99,10 +129,17 @@ def main():
     # Load the questions data
     user_id = st.session_state.active_annotator
     questions = load_question_list()
-    print(questions)
 
     # Get the next selected index (For progress update)
-    st.session_state.current_index = 0
+    if ('can_ignore' in st.session_state) and st.session_state.can_ignore:
+        ...
+    else:
+        st.session_state.current_index = find_next_incomplete(questions,st.session_state.progress['annotations'],0)
+    
+    # Check for active annotator from the database
+    # Load the progress from what was completed
+    if st.session_state.get("active_annotator") != st.session_state.get("progress", {}).get("user_id"):
+        st.session_state.progress = load_progress(st.session_state.active_annotator)
     
     # Create the app layout
     render_app(questions)
