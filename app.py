@@ -249,10 +249,35 @@ def render_app(questions):
 def login_screen():
 
     st.title("Economics Essays Question Validation")
-    st.markdown("## Welcome Back!")
 
     st.markdown("""
-        Insert introductory information
+        ### Introduction to the Annotation Task
+
+        Thank you for participating in this annotation exercise. The purpose of this exercise is to evaluate the validity and alignment of a set of undergraduate Economics questions based on **Bloom's Taxonomy** and the **Knowledge Dimension**. 
+        
+        Each question is accompanied by:
+        - its intended learning target
+        - learning outcome
+        - Bloom's Taxonomy level
+        - Knowledge dimension.
+
+        For each question, please assess whether it appropriately reflects:
+        - the specified Bloom's Taxonomy level 
+        - Knowledge Dimension
+        - suitable for undergraduate Economics students. 
+        
+        You will also be asked to evaluate the:
+        - accuracy of the terminology
+        - clarity of the question
+        - alignment with the stated learning target and learning outcome. 
+        
+        Please select **Yes**, **No**, or **Partially** for each evaluation criterion.
+
+        You may provide additional comments, explanations, or suggestions wherever necessary. 
+        
+        In particular, if you identify any ambiguity, misalignment, or area for improvement, please explain your reasoning and suggest how the question could be revised. 
+        
+        Your feedback will help identify potential weaknesses in the questions and improve their clarity, accuracy, and alignment with the intended learning objectives.
     """)
 
     with st.form("login_form"):
