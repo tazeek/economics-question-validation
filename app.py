@@ -5,6 +5,7 @@ from question_related import *
 from utils import *
 
 import streamlit as st
+import uuid
 
 st.set_page_config(
     page_title="Economics Question Validity Annotation",
@@ -15,6 +16,43 @@ st.set_page_config(
 if "scroll_to_top" in st.session_state:
     scroll_to_here(0, key="top_anchor")  # 0 ms delay
     st.session_state.scroll_to_top = False  # Reset state
+
+def submit_all(comments: list[dict]):
+    user_id = st.session_state.active_annotator
+    progress = st.session_state.progress
+
+    # Check if completed
+    count = completed_count(comments, progress["annotations"])
+
+    if count != len(comments):
+        st.error(f"Please complete all comments before submitting. Completed: {count}/{len(comments)}.")
+        return
+
+    # Prepare the final submission
+    final_json = build_final_submission(
+        user_id=user_id, comments=comments, annotations=progress["annotations"],
+        submission_reference=str(uuid.uuid4()), submitted_at=datetime.now(timezone.utc).isoformat(),
+    )
+
+    # Send the submission
+    try:
+        saved = finalize_submission(user_id, final_json)
+    except Exception as exc:
+        st.error(f"Could not save the final submission: {exc}")
+        return
+    
+    st.session_state.progress = saved
+    snapshot = saved.get("final_submission")
+
+    if not snapshot:
+        st.error("The finalized JSON snapshot is missing from the database record.")
+        return
+
+    # Send the email
+    if saved.get("email_status") != "sent":
+        attempt_email(snapshot)
+
+    st.rerun()
 
 def init_state():
     defaults = {"active_annotator": None, "progress": None, "current_index": 0, "login_error": ""}
@@ -35,7 +73,73 @@ def find_next_incomplete(questions, annotations, current_index):
     # All comments are completed so we stay on the current page
     return current_index
 
+def attempt_email(final_json: dict):
+    user_id = st.session_state.active_annotator
+
+    try:
+        send_submission_email(user_id, final_json["submission_reference"], final_json)
+        update_email_status(user_id, "sent")
+
+        st.session_state.progress["email_status"] = "sent"
+        st.success("Final JSON emailed to the researcher.")
+
+    except Exception as exc:
+
+        update_email_status(user_id, "failed")
+        st.session_state.progress["email_status"] = "failed"
+        st.error(f"The submission is safely stored in MongoDB, but the email could not be confirmed: {exc}")
+
+def retry_email():
+    user_id = st.session_state.active_annotator
+    snapshot = get_final_submission(user_id)
+    if not snapshot:
+        st.error("No finalized submission was found to email.")
+        return
+    attempt_email(snapshot)
+    st.rerun()
+
+def render_completed():
+
+    progress = st.session_state.progress
+    st.title("Submission completed")
+    st.success("Your final annotation snapshot is stored in the database.")
+
+    snapshot = progress.get("final_submission") or {}
+    st.write(f"Submission reference: `{snapshot.get('submission_reference', 'Unavailable')}`")
+    st.write(f"Email status: **{progress.get('email_status', 'unknown')}**")
+
+    if progress.get("email_status") == "failed":
+        if st.button("Retry email to researcher", type="primary"):
+            retry_email()
+    
+    st.info("This account's submission is locked after final submission. Contact the researcher if a correction is needed.")
+    if st.button("Sign out"):
+        st.session_state.active_annotator = None
+        st.session_state.progress = None
+        st.session_state.current_index = 0
+        st.rerun()
+
 def render_app(questions):
+
+    # Load the progress
+    user_id = st.session_state.active_annotator
+    progress = st.session_state.progress
+
+    if progress.get("status") == "completed":
+        render_completed()
+        return
+
+    # Load the annotations and display
+    annotations = progress.setdefault("annotations", {})
+    total = len(questions)
+    done = completed_count(questions, annotations)
+
+    st.title("Economics Essay: Question Annotation")
+    st.markdown(f"Signed in as `{user_id}`")
+    st.progress(done / total, text=f"Completed {done} of {total} questions")
+
+    if st.button("Submit all annotations", type="primary", use_container_width=True):
+        submit_all(questions)
 
     # Get the current index of the previous session
     index = st.session_state.current_index
