@@ -170,6 +170,8 @@ def render_app(questions):
             st.session_state.can_ignore = True
             st.rerun()
 
+        # Add information: Bloom and Knowledge
+
         # For signing out
         if st.button("Sign out", use_container_width=True):
             try:
@@ -205,12 +207,41 @@ def render_app(questions):
         if save_clicked:
 
             # Prepare database storage
+            candidate = {
+                "question_results": question_stage,
+                "completed": False,
+                "last_saved_at": datetime.now(timezone.utc).isoformat()
+            }
 
             # Check for completion
+            incomplete = False
+
+            if not is_comment_complete(candidate):
+                st.error("This annotation cannot be marked complete yet. Fill all required fields.")
+                incomplete = True
+
+            if not incomplete:
+                candidate["completed"] = True
+
+                # Save to the database
+                annotations[question_id] = candidate
+                progress["annotations"] = annotations
 
             # Save to the database
+                try:
+                    save_progress(user_id, progress)
+                    st.session_state.progress = progress
+                    st.success("Comment saved to MongoDB.")
 
-            # Find the next incomplete one
+                    next_index = find_next_incomplete(questions, annotations, st.session_state.current_index)
+                    st.session_state.current_index = next_index
+                    st.session_state.can_ignore = False
+                    st.session_state.scroll_to_top = True
+                    st.rerun()
+
+                except Exception as exc:
+                    st.error(f"Could not save this comment: {exc}")
+
             pass
 
     return None

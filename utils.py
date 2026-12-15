@@ -9,6 +9,17 @@ import smtplib
 from email.message import EmailMessage
 from typing import Any
 
+def is_comment_complete(annotation: dict) -> bool:
+
+    # Check for Stage A
+    stage_a = annotation.get("question_results", {})
+    required_a = ["emotion_verdict", "stance_verdict", "relation_verdict"]
+
+    if any(not stage_a.get(key) for key in required_a):
+        return False
+        
+    return True
+
 def get_annotation(annotations: dict, question_id: str) -> dict:
 
     # Get the annotation of the current question
