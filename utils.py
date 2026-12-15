@@ -9,6 +9,11 @@ import smtplib
 from email.message import EmailMessage
 from typing import Any
 
+def get_annotation(annotations: dict, question_id: str) -> dict:
+
+    # Get the annotation of the current question
+    return annotations.get(str(question_id), {})
+
 def completed_count(questions: list[dict], annotations: dict) -> int:
 
     # Find the number of comments completed

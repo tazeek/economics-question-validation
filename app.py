@@ -157,8 +157,6 @@ def render_app(questions):
 
     # Get the current index of the previous session
     index = st.session_state.current_index
-    question = questions[index]
-    question_id = str(question["question_id"])
 
     # For the sidebar
     with st.sidebar:
@@ -184,6 +182,14 @@ def render_app(questions):
             st.session_state.progress = None
             st.session_state.current_index = 0
             st.rerun()
+
+    # Get the current index of the previous session
+    index = st.session_state.current_index
+    question = questions[index]
+    question_id = str(question["question_id"])
+
+    # Old annotations
+    current_labels = get_annotation(annotations, question_id)
 
     # Question information
     render_question(question)
