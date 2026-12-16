@@ -272,33 +272,39 @@ def login_screen():
     st.title("Economics Essays Question Validation")
 
     st.markdown("""
-        ### Introduction to the Annotation Task
+    ### Introduction to the Annotation Task
 
-        Thank you for participating in this annotation exercise. The purpose of this exercise is to evaluate the validity and alignment of a set of undergraduate Economics questions based on **Bloom's Taxonomy** and the **Knowledge Dimension**. 
-        
-        Each question is accompanied by:
-        - its intended learning target
-        - learning outcome
-        - Bloom's Taxonomy level
-        - Knowledge dimension.
+    Thank you for participating in this annotation exercise. The purpose of this exercise is to evaluate the validity and alignment of a set of undergraduate Economics questions based on **Bloom's Taxonomy** and the **Knowledge Dimension**.
 
-        For each question, please assess whether it appropriately reflects:
-        - the specified Bloom's Taxonomy level 
-        - Knowledge Dimension
-        - suitable for undergraduate Economics students. 
-        
-        You will also be asked to evaluate the:
-        - accuracy of the terminology
-        - clarity of the question
-        - alignment with the stated learning target and learning outcome. 
-        
-        Please select **Yes**, **No**, or **Partially** for each evaluation criterion.
+    Each question is accompanied by:
+    - Its intended learning target
+    - Learning outcome
+    - Bloom's Taxonomy level
+    - Knowledge Dimension
 
-        You may provide additional comments, explanations, or suggestions wherever necessary. 
-        
-        In particular, if you identify any ambiguity, misalignment, or area for improvement, please explain your reasoning and suggest how the question could be revised. 
-        
-        Your feedback will help identify potential weaknesses in the questions and improve their clarity, accuracy, and alignment with the intended learning objectives.
+    For each question, please assess whether it appropriately reflects:
+    - The specified Bloom's Taxonomy level
+    - The specified Knowledge Dimension
+    - The expected level of undergraduate Economics knowledge
+
+    You will also be asked to evaluate:
+    - Accuracy of the terminology
+    - Clarity of the question
+    - Alignment with the stated learning target and learning outcome
+
+    Please select **Yes**, **No**, or **Partially** for each evaluation criterion.
+
+    ### Note on Bloom's Taxonomy and Knowledge Dimension
+
+    Some questions may involve overlapping Bloom's Taxonomy levels or Knowledge Dimensions. This is expected, as a single question may require students to use multiple cognitive processes or types of knowledge.
+
+    When evaluating such questions, please consider the **most dominant cognitive process** required to answer the question for Bloom's Taxonomy, and the **most dominant type of knowledge** being assessed for the Knowledge Dimension. 
+    
+    Focus on what students are primarily expected to demonstrate rather than every possible skill or type of knowledge involved.
+
+    You may provide additional comments, explanations, or suggestions wherever necessary. In particular, if you identify any ambiguity, misalignment, or area for improvement, please explain your reasoning and suggest how the question could be revised.
+
+    Your feedback will help identify potential weaknesses in the questions and improve their clarity, accuracy, and alignment with the intended learning objectives.
     """)
 
     with st.form("login_form"):
