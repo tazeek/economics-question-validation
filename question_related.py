@@ -106,10 +106,12 @@ def render_options(question, saved):
 
     comment = st.text_area(
         "Suggest reasons for answering",
+        value=saved.get("answering_reasons", "")
     )
 
     revision = st.text_area(
         "Suggestions for revision",
+        value=saved.get("suggestions_reasons", "")
     )
 
     return {
